@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Calendario de Adviento 🎄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contenedor de nieve animada -->
+    <div id="nieve-container"></div>
+
+    <header>
+        <h1>✨ Nuestro Calendario de Adviento ✨</h1>
+        <p class="subtitulo">Una pequeña sorpresa cada día hasta Navidad</p>
+        <div id="banner-debug" class="oculto">🛠️ MODO PRUEBA ACTIVADO (Podés abrir cualquier día)</div>
+    </header>
+
+    <main>
+        <!-- Acá se generan las 25 ventanas automáticamente -->
+        <div id="grilla-calendario" class="grilla"></div>
+    </main>
+
+    <!-- Ventana emergente (Modal) para mostrar el contenido de cada día -->
+    <div id="modal" class="modal oculto">
+        <div class="modal-contenido">
+            <button id="cerrar-modal" class="btn-cerrar">&times;</button>
+            <div id="modal-icono" class="modal-icono"></div>
+            <h2 id="modal-titulo"></h2>
+            <div id="modal-cuerpo"></div>
+        </div>
+    </div>
+
+    <!-- Alerta cuando intenta abrir un día futuro -->
+    <div id="toast-bloqueado" class="toast oculto"></div>
+
+    <script src="dias.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
