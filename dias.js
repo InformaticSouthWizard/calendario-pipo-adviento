@@ -40,10 +40,10 @@ const CONTENIDO_DIAS = {
     },
     4: {
         icono: "🍽️",
-        titulo: "Vale Pipo-Sheff",
+        titulo: "Vale por un Pipo-Sheff",
         tipo: "cupon",
         tituloCupon: "VALE POR ELECCIÓN DE CENA",
-        mensaje: "Válido para qué elijas que cenamos la próxima vez que estemos juntos (si a todo). 🍕🍔🍝"
+        mensaje: "Felicitaciones suboficial pipo 2!! Te ganaste tu propia comida a elección cocinada por el magnífico, talentoso y extremadamente famoso PIPO SHEF.  Podés pedirle que te cocine cualquier plato que vos quieras y él va a intentar organizarlo y cumplir tus expectativas!"
     },
     5: {
         icono: "📸",
