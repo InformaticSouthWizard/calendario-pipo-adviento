@@ -59,28 +59,133 @@ const CONTENIDO_DIAS = {
         premio: "¡GANASTE! Elegís qué juego cooperativo jugamos hoy, que gaymers"
     },
     7: {
-        icono: "❄️",
-        titulo: "Pista navideña...",
+        icono: "🔮",
+        titulo: "las adivinanzas del gran pipo-oráculo...",
         tipo: "texto",
-        mensaje: "Acá podemos poner una adivinanza o pista sobre un regalo o plan para cuando nos veamos."
+        mensaje: `Pista oficial para cuando estés de vuelta por estos pagos:<br><br>
+        Lleva avena, ralladura de naranja, manzana y salen recién horneadas... 🍪✨<br><br>
+        Cuando llegues te espera una bandeja entera hecha por el Pipo Shef.`
     },
-    8: { icono: "🍪", titulo: "Día 8", tipo: "texto", mensaje: "Contenido pendiente..." },
-    9: { icono: "🧦", titulo: "Día 9", tipo: "texto", mensaje: "Contenido pendiente..." },
-    10: { icono: "⭐", titulo: "Día 10", tipo: "texto", mensaje: "Contenido pendiente..." },
-    11: { icono: "🎶", titulo: "Día 11", tipo: "texto", mensaje: "Contenido pendiente..." },
-    12: { icono: "🧣", titulo: "Día 12", tipo: "texto", mensaje: "Contenido pendiente..." },
-    13: { icono: "🎄", titulo: "Día 13", tipo: "texto", mensaje: "Contenido pendiente..." },
-    14: { icono: "🍫", titulo: "Día 14", tipo: "texto", mensaje: "Contenido pendiente..." },
-    15: { icono: "✨", titulo: "Día 15", tipo: "texto", mensaje: "Contenido pendiente..." },
+    8: {
+        icono: "🃏",
+        titulo: "Pipo-Memo Test",
+        tipo: "memotest",
+        intro: "A ver esa memoria de Suboficial, tiene que estar siempre afilada... Encontrá todos los pares para desbloquear tu recompensa:",
+        pares: ["🎄", "🎅", "⛄", "🦌", "🎁", "⭐"],
+        mensajeFinal: "¡Excelente trabajo Suboficial Pipo 2! Te ganaste unos besotes así con lengua hasta la campanita y todo ajá ajá"
+    },    
+    9: {
+        icono: "🥖",
+        titulo: "Vale Merienda Playera",
+        tipo: "cupon",
+        tituloCupon: "VALE POR MERIENDA",
+        mensaje: "Válido por una merienda en playa con unos teres o mates más unos cubanitos de esos que no son sanos jojo"
+    },    
+    10: { 
+        icono: "🕺💃", 
+        titulo: "Dance dance pipo dance", 
+        tipo: "baile", 
+        mensaje: "Creo que es momento que hablemos del elefante en la habitación y finalmente elijamos una coreo para aprendernos los dos, elijamos juntos!! (pipo tené en cuenta mis dos operaciones de rodilla porfabo te lo pido" 
+    },
+    11: {
+        icono: "🎡",
+        titulo: "Ruleta Oficial de Citas",
+        tipo: "ruleta",
+        intro: "Girá la ruleta para definir cuál va a ser nuestra próxima cita:",
+        opciones: [
+            "Escape Room",
+            "Peli y Helado",
+            "Mate en la costa",
+            "mate en el rio",
+            "Cena",
+            "Juegos de mesa",
+            "Comodín tuyo",
+            "cine",
+            "tarde de manualidades",
+            "paseo romántico"
+        ]
+    },    
+12: {
+        icono: "📸",
+        titulo: "Cringe o Aestethic?",
+        tipo: "texto",
+        mensaje: `busquemos juntos, guardemos y luego intentemos recrear algunas fotos graciosas, o fotos que en otras épocas hubieran sido EPICAS pero que ahora las miramos y son msmsms`
+    },    
+13: {
+        icono: "🕵️",
+        titulo: "Expediente Secreto",
+        tipo: "texto",
+        mensaje: "Aviso CONFIDENCIAL Y CLASIFICADO para oficial y suboficial Pipo 1 y Pipo 2: es de caracter urgente que resuelvan este enigma antes que la sociedad colapse, contamos con ustedes. 🔐"
+    },    
+    14: {
+        icono: "🏎️",
+        titulo: "Box Box",
+        tipo: "cupon",
+        tituloCupon: "TELEMETRÍA OFICIAL: FASTEST LAP",
+        mensaje: "Radio de equipo para Suboficial Pipo 2: 'Gran vuelta amor, ahora entramos a boxes para reacomodar todo y que descanses un poco'. Entrás a boxes con cambio de neumáticos blandos en 1.8 segundos. Válido por un masaje de espalda/hombros + musica relax de fondo. 🏁❤️"
+    },    
+    15: {
+        icono: "💅",
+        titulo: "Operación: sostén a mi poodle?",
+        tipo: "texto",
+        mensaje: `¡Ay, por favor! Una vez que vas con un Pipo... nunca vuelves atrás. 💁‍♀️✨<br><br>
+        Hoy se desbloquea el espíritu de Brittany y Tiffany Wilson: queda oficialmente decretado que la próxima vez que salgamos a comer o tomar algo, <b>yo invito la ronda</b> (y si suena <i>A Thousand Miles</i> de fondo, estamos obligados a cantarla a todo volumen). 🎶🚗`
+    },    
     16: { icono: "⛄", titulo: "Día 16", tipo: "texto", mensaje: "Contenido pendiente..." },
     17: { icono: "🎁", titulo: "Día 17", tipo: "texto", mensaje: "Contenido pendiente..." },
-    18: { icono: "🦌", titulo: "Día 18", tipo: "texto", mensaje: "Contenido pendiente..." },
-    19: { icono: "🔔", titulo: "Día 19", tipo: "texto", mensaje: "Contenido pendiente..." },
+    18: {
+        icono: "🏜️",
+        titulo: "Profecía de Arrakis",
+        tipo: "raspadita",
+        premio: "¡LISAN AL-GAIB! Ganaste una salida EXCLUSIVA Y TODO PAGO a ver la que probablemente sea la mejor película del siglo, a disfrutar, como está escrito... 🪱🍿"
+    },    
+    19: 
+{
+        icono: "🦸",
+        titulo: "I AM DOOM",
+        tipo: "trivia",
+        intro: "Hola amor, vamos a hacer una trivia para ver que tan fresca estás para que vayamos a ver avengers doomsday, si aprobás puede que haya premio",
+        preguntas: [
+            {
+                pregunta: "¿Cuál es la frase icónica de Tony Stark para su hija en Endgame?",
+                opciones: ["Te amo 3000", "Vengadores, reunidos ", "Hija, yo soy Iron Man"],
+                correcta: 0
+            },
+            {
+                pregunta: "En la película de Shang Chi, cuántos anillos usa el personaje principal para derrotar a su padre??",
+                opciones: ["4", "6", "10", "8"],
+                correcta: 2
+            },
+            {
+                pregunta: "En las pelis de Spiderman de tom holland, cómo es el nombre del personaje de Zendaya MJ?",
+                opciones: ["EME JOTA", "Mary Jane", "Michael Jones", "Michael Jackson"],
+                correcta: 1
+            }
+        ]
+    },    
     20: { icono: "❄️", titulo: "Día 20", tipo: "texto", mensaje: "Contenido pendiente..." },
     21: { icono: "🕯️", titulo: "Día 21", tipo: "texto", mensaje: "Contenido pendiente..." },
-    22: { icono: "🍪", titulo: "Día 22", tipo: "texto", mensaje: "Contenido pendiente..." },
-    23: { icono: "⭐", titulo: "Día 23", tipo: "texto", mensaje: "Contenido pendiente..." },
-    24: { icono: "🥂", titulo: "Nochebuena", tipo: "texto", mensaje: "Contenido pendiente para Nochebuena..." },
+    22: {
+        icono: "❤️",
+        titulo: "¡Feliz Mesario, chinchu!",
+        tipo: "texto",
+        mensaje: `¡Hoy es 22! Un mes más sumando historias, risas, partidas juntos y aguantando la distancia como unos campeones.<br><br>
+        Gracias por ser mi compañera en todo: desde bancarme hablando de autos o pelis hasta ser la mejor dupla en cualquier juego y en la vida. Ya no falta nada para celebrar juntos como corresponde. Te amo muchísimo. ❤️✨`
+    },    
+23: {
+        icono: "🎡",
+        titulo: "Ruleta de Maratón",
+        tipo: "ruleta",
+        intro: "Para ir entrando en clima de fiestas, girá la ruleta para ver qué maratón o plan hacemos primero:",
+        opciones: [
+            "Star Wars",
+            "¿Rubias? + Peli",
+            "Dune 1 y 2",
+            "Peli de Marvel",
+            "Drive to Survive",
+            "A elección tuya"
+        ]
+    },    24: { icono: "🥂", titulo: "Nochebuena", tipo: "texto", mensaje: "Contenido pendiente para Nochebuena..." },
     25: {
         icono: "🎅",
         titulo: "¡Feliz Navidad, mi amor!",

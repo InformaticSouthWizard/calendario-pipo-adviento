@@ -148,7 +148,7 @@ header h1 {
     filter: grayscale(0.2);
 }
 
-/* Día 25 Especial */
+/* Día 25 Especial (Navidad) */
 .puerta.dia-25 {
     grid-column: span 2;
     aspect-ratio: auto;
@@ -159,6 +159,20 @@ header h1 {
 }
 
 .puerta.dia-25 .numero {
+    font-size: 2.6rem;
+}
+
+/* Día 31 Especial (Año Nuevo) */
+.puerta.dia-31 {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    min-height: 120px;
+    background: linear-gradient(135deg, #1a3a5c, #0d1f33);
+    border: 3px solid var(--dorado-brillo);
+    box-shadow: 0 0 20px rgba(255, 223, 133, 0.5);
+}
+
+.puerta.dia-31 .numero {
     font-size: 2.6rem;
 }
 
@@ -291,7 +305,7 @@ header h1 {
 @media (max-width: 500px) {
     header h1 { font-size: 2.1rem; }
     .grilla { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .puerta.dia-25 { grid-column: span 3; }
+    .puerta.dia-25, .puerta.dia-31 { grid-column: span 3; }
 }
 
 /* Estilos para la Trivia */
@@ -388,4 +402,92 @@ header h1 {
     inset: 0;
     cursor: grab;
     touch-action: none;
+}
+
+/* Estilos para Memo Test */
+.memotest-grilla {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 15px auto;
+    max-width: 320px;
+}
+
+.carta-memo {
+    aspect-ratio: 1 / 1;
+    background: var(--rojo-navidad);
+    border: 2px solid var(--dorado);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s, background 0.2s;
+    overflow: hidden;
+}
+
+.carta-memo.volteada, .carta-memo.resuelta {
+    background: #fff8e6;
+    cursor: default;
+}
+
+.carta-memo.resuelta {
+    border-color: #23593a;
+    box-shadow: 0 0 8px rgba(35, 89, 58, 0.5);
+}
+
+.carta-memo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* Estilos para Ruleta de Planes */
+.ruleta-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 20px auto;
+}
+
+.ruleta-puntero {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+    z-index: 10;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+}
+
+#canvas-ruleta {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--dorado);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.btn-girar {
+    background: var(--verde-pino);
+    color: var(--dorado-brillo);
+    border: 2px solid var(--dorado);
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-girar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

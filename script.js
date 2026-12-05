@@ -22,12 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
     }
 
-    for (let i = 1; i <= 25; i++) {
+    for (let i = 1; i <= 31; i++) {
         const datos = CONTENIDO_DIAS[i] || { icono: "🎁", titulo: `Día ${i}`, tipo: "texto", mensaje: "" };
         const puerta = document.createElement("div");
         puerta.classList.add("puerta");
 
         if (i === 25) puerta.classList.add("dia-25");
+        if (i === 31) puerta.classList.add("dia-31");
         if (puertasAbiertas.includes(i)) puerta.classList.add("abierta");
         if (!estaDesbloqueado(i)) puerta.classList.add("bloqueada");
 
@@ -66,6 +67,10 @@ document.addEventListener("DOMContentLoaded", () => {
             renderizarTrivia(datos, cuerpo);
         } else if (datos.tipo === "raspadita") {
             renderizarRaspadita(datos, cuerpo);
+        } else if (datos.tipo === "memotest") {
+            renderizarMemotest(datos, cuerpo);
+        } else if (datos.tipo === "ruleta") {
+            renderizarRuleta(numeroDia, datos, cuerpo);
         } else {
             cuerpo.innerHTML = `<p>${datos.mensaje}</p>`;
         }
@@ -192,10 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const rect = canvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return {
-                x: clientX - rect.left,
-                y: clientY - rect.top
-            };
+            return { x: clientX - rect.left, y: clientY - rect.top };
         }
 
         canvas.addEventListener("mousedown", () => raspando = true);
@@ -217,6 +219,150 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!raspando) return;
             const { x, y } = obtenerCoords(e);
             raspar(x, y);
+        });
+    }
+
+    // Lógica de Memo Test
+    function renderizarMemotest(datos, contenedor) {
+        if (datos.intro) {
+            const p = document.createElement("p");
+            p.textContent = datos.intro;
+            contenedor.appendChild(p);
+        }
+
+        const cartas = [...datos.pares, ...datos.pares].sort(() => Math.random() - 0.5);
+        const grid = document.createElement("div");
+        grid.classList.add("memotest-grilla");
+
+        let seleccionadas = [];
+        let bloqueado = false;
+        let paresEncontrados = 0;
+
+        cartas.forEach((valor) => {
+            const carta = document.createElement("div");
+            carta.classList.add("carta-memo");
+            carta.textContent = "❓";
+
+            carta.addEventListener("click", () => {
+                if (bloqueado || carta.classList.contains("volteada") || carta.classList.contains("resuelta")) return;
+
+                carta.classList.add("volteada");
+                if (valor.includes("/") || valor.includes(".")) {
+                    carta.innerHTML = `<img src="${valor}" alt="carta">`;
+                } else {
+                    carta.textContent = valor;
+                }
+
+                seleccionadas.push({ elemento: carta, valor });
+
+                if (seleccionadas.length === 2) {
+                    bloqueado = true;
+                    const [c1, c2] = seleccionadas;
+
+                    if (c1.valor === c2.valor) {
+                        c1.elemento.classList.add("resuelta");
+                        c2.elemento.classList.add("resuelta");
+                        seleccionadas = [];
+                        bloqueado = false;
+                        paresEncontrados++;
+
+                        if (paresEncontrados === datos.pares.length) {
+                            const res = document.createElement("div");
+                            res.classList.add("trivia-resultado");
+                            res.innerHTML = datos.mensajeFinal || "¡Ganaste el Memo Test! 🎉❤️";
+                            contenedor.appendChild(res);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            c1.elemento.classList.remove("volteada");
+                            c2.elemento.classList.remove("volteada");
+                            c1.elemento.textContent = "❓";
+                            c2.elemento.textContent = "❓";
+                            seleccionadas = [];
+                            bloqueado = false;
+                        }, 800);
+                    }
+                }
+            });
+
+            grid.appendChild(carta);
+        });
+
+        contenedor.appendChild(grid);
+    }
+
+    // Lógica de Ruleta
+    function renderizarRuleta(numeroDia, datos, contenedor) {
+        if (datos.intro) {
+            const p = document.createElement("p");
+            p.textContent = datos.intro;
+            contenedor.appendChild(p);
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.classList.add("ruleta-wrapper");
+        wrapper.innerHTML = `<div class="ruleta-puntero">🔻</div>`;
+
+        const canvas = document.createElement("canvas");
+        canvas.id = "canvas-ruleta";
+        canvas.width = 260;
+        canvas.height = 260;
+        wrapper.appendChild(canvas);
+        contenedor.appendChild(wrapper);
+
+        const opciones = datos.opciones;
+        const colores = ["#8b1e1e", "#164229", "#b82929", "#23593a", "#a32424", "#1d4f32"];
+        const ctx = canvas.getContext("2d");
+        const arc = (2 * Math.PI) / opciones.length;
+
+        opciones.forEach((texto, i) => {
+            const angulo = i * arc;
+            ctx.beginPath();
+            ctx.fillStyle = colores[i % colores.length];
+            ctx.moveTo(130, 130);
+            ctx.arc(130, 130, 126, angulo, angulo + arc);
+            ctx.fill();
+
+            ctx.save();
+            ctx.translate(130, 130);
+            ctx.rotate(angulo + arc / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#fdf8ee";
+            ctx.font = "bold 12px Poppins, sans-serif";
+            ctx.fillText(texto, 112, 4);
+            ctx.restore();
+        });
+
+        const resultadoGuardado = localStorage.getItem(`ruleta_dia_${numeroDia}`);
+        const resDiv = document.createElement("div");
+        resDiv.classList.add("trivia-resultado");
+
+        if (resultadoGuardado && !modoDebug) {
+            resDiv.textContent = `🎉 ¡Ya giraste la ruleta! Tocó: ${resultadoGuardado}`;
+            contenedor.appendChild(resDiv);
+            return;
+        }
+
+        const btnGirar = document.createElement("button");
+        btnGirar.classList.add("btn-girar");
+        btnGirar.textContent = "🎡 ¡Girar Ruleta!";
+        contenedor.appendChild(btnGirar);
+
+        btnGirar.addEventListener("click", () => {
+            btnGirar.disabled = true;
+            const vueltas = Math.floor(Math.random() * 360) + 1800;
+            canvas.style.transform = `rotate(${vueltas}deg)`;
+
+            setTimeout(() => {
+                const gradosFinales = vueltas % 360;
+                const anguloPuntero = (270 - gradosFinales + 360) % 360;
+                const indiceGanador = Math.floor(anguloPuntero / (360 / opciones.length));
+                const elegido = opciones[indiceGanador];
+
+                localStorage.setItem(`ruleta_dia_${numeroDia}`, elegido);
+                resDiv.textContent = `🎉 ¡Salió: ${elegido}! Queda agendado.`;
+                contenedor.appendChild(resDiv);
+            }, 4100);
         });
     }
 
