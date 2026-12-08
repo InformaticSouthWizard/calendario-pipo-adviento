@@ -67,13 +67,12 @@ const CONTENIDO_DIAS = {
         Cuando llegues te espera una bandeja entera hecha por el Pipo Shef.`
     },
     8: {
-        icono: "🃏",
-        titulo: "Pipo-Memo Test",
-        tipo: "memotest",
-        intro: "A ver esa memoria de Suboficial, tiene que estar siempre afilada... Encontrá todos los pares para desbloquear tu recompensa:",
-        pares: ["🎄", "🎅", "⛄", "🦌", "🎁", "⭐"],
-        mensajeFinal: "¡Excelente trabajo Suboficial Pipo 2! Te ganaste unos besotes así con lengua hasta la campanita y todo ajá ajá"
-    },    
+        icono: "🎄",
+        titulo: "Operación Arbolito",
+        tipo: "arbol",
+        intro: "Hola miamor, hoy es 8 de diciembre y creo que llegó el momento de armar nuestro primer pipo-arbolito. Ordená las piezas en orden desde la base hasta la estrella:",
+        mensajeFinal: "WAAA pero que genia mi amorcito, quedó genial!!! 🎄✨ Oficialmente inauguramos la temporada navideña juntos. Te amo muchísimo ❤️"
+    }, 
     9: {
         icono: "🥖",
         titulo: "Vale Merienda Playera",
@@ -105,13 +104,13 @@ const CONTENIDO_DIAS = {
             "paseo romántico"
         ]
     },    
-12: {
+    12: {
         icono: "📸",
         titulo: "Cringe o Aestethic?",
         tipo: "texto",
         mensaje: `busquemos juntos, guardemos y luego intentemos recrear algunas fotos graciosas, o fotos que en otras épocas hubieran sido EPICAS pero que ahora las miramos y son msmsms`
     },    
-13: {
+    13: {
         icono: "🕵️",
         titulo: "Expediente Secreto",
         tipo: "texto",
@@ -131,7 +130,14 @@ const CONTENIDO_DIAS = {
         mensaje: `¡Ay, por favor! Una vez que vas con un Pipo... nunca vuelves atrás. 💁‍♀️✨<br><br>
         Hoy se desbloquea el espíritu de Brittany y Tiffany Wilson: queda oficialmente decretado que la próxima vez que salgamos a comer o tomar algo, <b>yo invito la ronda</b> (y si suena <i>A Thousand Miles</i> de fondo, estamos obligados a cantarla a todo volumen). 🎶🚗`
     },    
-    16: { icono: "⛄", titulo: "Día 16", tipo: "texto", mensaje: "Contenido pendiente..." },
+    16: {
+        icono: "🃏",
+        titulo: "Pipo-Memo Test",
+        tipo: "memotest",
+        intro: "A ver esa memoria de Suboficial, tiene que estar siempre afilada... Encontrá todos los pares para desbloquear tu recompensa:",
+        pares: ["🎄", "🎅", "⛄", "🦌", "🎁", "⭐"],
+        mensajeFinal: "¡Excelente trabajo Suboficial Pipo 2! Te ganaste unos besotes así con lengua hasta la campanita y todo ajá ajá"
+    },  
     17: { icono: "🎁", titulo: "Día 17", tipo: "texto", mensaje: "Contenido pendiente..." },
     18: {
         icono: "🏜️",
@@ -193,3 +199,7 @@ const CONTENIDO_DIAS = {
         mensaje: "Acá va la gran sorpresa final del 25 de diciembre. 🎄❤️"
     }
 };
+
+
+
+

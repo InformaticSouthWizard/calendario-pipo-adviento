@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cuerpo = document.getElementById("modal-cuerpo");
         cuerpo.innerHTML = "";
 
-        if (datos.tipo === "cupon") {
+if (datos.tipo === "cupon") {
             cuerpo.innerHTML = `
                 <div class="cupon">
                     <h3>🎟️ ${datos.tituloCupon || "VALE ESPECIAL"}</h3>
@@ -71,6 +71,8 @@ document.addEventListener("DOMContentLoaded", () => {
             renderizarMemotest(datos, cuerpo);
         } else if (datos.tipo === "ruleta") {
             renderizarRuleta(numeroDia, datos, cuerpo);
+        } else if (datos.tipo === "arbol") {
+            renderizarArmarArbol(datos, cuerpo);
         } else {
             cuerpo.innerHTML = `<p>${datos.mensaje}</p>`;
         }
@@ -392,4 +394,81 @@ document.addEventListener("DOMContentLoaded", () => {
         copo.style.animationDelay = `${Math.random() * 5}s`;
         nieveContainer.appendChild(copo);
     }
+    // Lógica de Armar el Arbolito (Día 8)
+    function renderizarArmarArbol(datos, contenedor) {
+        if (datos.intro) {
+            const p = document.createElement("p");
+            p.textContent = datos.intro;
+            contenedor.appendChild(p);
+        }
+
+        const juegoDiv = document.createElement("div");
+        juegoDiv.classList.add("arbol-juego");
+
+        const silueta = document.createElement("div");
+        silueta.classList.add("arbol-silueta");
+
+        const bandeja = document.createElement("div");
+        bandeja.classList.add("bandeja-piezas");
+
+        const avisoOrden = document.createElement("small");
+        avisoOrden.style.color = "#8b1e1e";
+        avisoOrden.style.fontWeight = "600";
+        avisoOrden.style.minHeight = "20px";
+
+        // Orden correcto de armado: de abajo (0) hacia la punta (4)
+        const secuenciaCorrecta = [
+            { id: 0, etiqueta: "🪵 Tronco", clase: "nivel-tronco", contenido: "🪵" },
+            { id: 1, etiqueta: "🎄 Base grande", clase: "nivel-base", contenido: "🔴 ✨ 🟡" },
+            { id: 2, etiqueta: "🌲 Parte media", clase: "nivel-medio", contenido: "🔵 🎀 🔴" },
+            { id: 3, etiqueta: "🌿 Copa alta", clase: "nivel-punta", contenido: "✨ 🔔" },
+            { id: 4, etiqueta: "⭐ Estrella", clase: "nivel-estrella", contenido: "⭐" }
+        ];
+
+        // Mezclamos las piezas para que aparezcan desordenadas
+        const piezasMezcladas = [...secuenciaCorrecta].sort(() => Math.random() - 0.5);
+        let pasoActual = 0;
+
+        piezasMezcladas.forEach((pieza) => {
+            const btn = document.createElement("button");
+            btn.classList.add("btn-pieza-arbol");
+            btn.textContent = pieza.etiqueta;
+
+            btn.addEventListener("click", () => {
+                if (pieza.id === pasoActual) {
+                    avisoOrden.textContent = "";
+                    btn.remove();
+
+                    const nivel = document.createElement("div");
+                    nivel.classList.add("nivel-arbol", pieza.clase);
+                    nivel.textContent = pieza.contenido;
+                    silueta.appendChild(nivel);
+
+                    pasoActual++;
+
+                    if (pasoActual === secuenciaCorrecta.length) {
+                        bandeja.remove();
+                        avisoOrden.remove();
+                        const res = document.createElement("div");
+                        res.classList.add("trivia-resultado");
+                        res.innerHTML = datos.mensajeFinal;
+                        contenedor.appendChild(res);
+                    }
+                } else {
+                    avisoOrden.textContent = "¡Opa! Armalo de abajo hacia arriba 😉";
+                    btn.classList.remove("error-shake");
+                    void btn.offsetWidth; // Reinicia la animación
+                    btn.classList.add("error-shake");
+                }
+            });
+
+            bandeja.appendChild(btn);
+        });
+
+        juegoDiv.appendChild(silueta);
+        juegoDiv.appendChild(avisoOrden);
+        juegoDiv.appendChild(bandeja);
+        contenedor.appendChild(juegoDiv);
+    }
 });
+
