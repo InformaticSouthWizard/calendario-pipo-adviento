@@ -138,12 +138,18 @@ const CONTENIDO_DIAS = {
         pares: ["🎄", "🎅", "⛄", "🦌", "🎁", "⭐"],
         mensajeFinal: "¡Excelente trabajo Suboficial Pipo 2! Te ganaste unos besotes así con lengua hasta la campanita y todo ajá ajá"
     },  
-    17: { icono: "🎁", titulo: "Día 17", tipo: "texto", mensaje: "Contenido pendiente..." },
+    17: {
+        icono: "⚔️",
+        titulo: "Transmisión URGENTE del gran Consejo Jedi",
+        tipo: "cupon",
+        tituloCupon: "DECRETO OFICIAL DE LA FUERZA",
+        mensaje: "Aparece el Maestro Yoda y dice (leer con su voz): 'mmm fuerte la Fuerza en Suboficial Pipo 2 es. Un helado de sus gustos favoritos invitarle el webonazo de su novio debe'. Válido en cualquier momento sin fecha de vencimiento."
+    },
     18: {
         icono: "🏜️",
         titulo: "Profecía de Arrakis",
         tipo: "raspadita",
-        premio: "¡LISAN AL-GAIB! Ganaste una salida EXCLUSIVA Y TODO PAGO a ver la que probablemente sea la mejor película del siglo, a disfrutar, como está escrito... 🪱🍿"
+        premio: "¡LISAN AL-GAIB! Ganaste una salida EXCLUSIVA a ver la que probablemente sea la mejor película del siglo, a disfrutar, como está escrito... 🪱🍿"
     },    
     19: 
 {
@@ -169,14 +175,21 @@ const CONTENIDO_DIAS = {
             }
         ]
     },    
-    20: { icono: "❄️", titulo: "Día 20", tipo: "texto", mensaje: "Contenido pendiente..." },
+    20: {
+        icono: "📸",
+        titulo: "Archivo Decodificado",
+        tipo: "texto",
+        mensaje: "De mis fotos favoritas de este año. No falta nada para que vengas, disfrutemos el verano juntos y nos saquemos muchas fotos más mi vida.",
+        imagen: "img/pipo.png"
+
+    },
     21: { icono: "🕯️", titulo: "Día 21", tipo: "texto", mensaje: "Contenido pendiente..." },
     22: {
         icono: "❤️",
-        titulo: "¡Feliz Mesario, chinchu!",
+        titulo: "Feliz Mesiversario, chinchuuuuu",
         tipo: "texto",
         mensaje: `¡Hoy es 22! Un mes más sumando historias, risas, partidas juntos y aguantando la distancia como unos campeones.<br><br>
-        Gracias por ser mi compañera en todo: desde bancarme hablando de autos o pelis hasta ser la mejor dupla en cualquier juego y en la vida. Ya no falta nada para celebrar juntos como corresponde. Te amo muchísimo. ❤️✨`
+        Gracias por ser mi compañera en todo: desde bancarme hablando de autos o pelis hasta ser la mejor dupla en cualquier juego y en la vida. Ya no falta nada para celebrar juntos como corresponde. Te amo muchísimo. `
     },    
 23: {
         icono: "🎡",
@@ -184,14 +197,10 @@ const CONTENIDO_DIAS = {
         tipo: "ruleta",
         intro: "Para ir entrando en clima de fiestas, girá la ruleta para ver qué maratón o plan hacemos primero:",
         opciones: [
-            "Star Wars",
-            "¿Rubias? + Peli",
-            "Dune 1 y 2",
-            "Peli de Marvel",
-            "Drive to Survive",
-            "A elección tuya"
+            "revisar opciones en ds para hacer ruleta"
         ]
-    },    24: { icono: "🥂", titulo: "Nochebuena", tipo: "texto", mensaje: "Contenido pendiente para Nochebuena..." },
+    },    
+    24: { icono: "🥂", titulo: "Nochebuena", tipo: "texto", mensaje: "Contenido pendiente para Nochebuena..." },
     25: {
         icono: "🎅",
         titulo: "¡Feliz Navidad, mi amor!",
