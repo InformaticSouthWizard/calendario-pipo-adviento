@@ -183,13 +183,17 @@ const CONTENIDO_DIAS = {
         imagen: "img/pipo.png"
 
     },
-    21: { icono: "🕯️", titulo: "Día 21", tipo: "texto", mensaje: "Contenido pendiente..." },
+    21: { icono: "✨", 
+        titulo: "JOJOO CITA CEROOO", 
+        tipo: "saludo", 
+        mensaje: "FELIZ CUMPLE MES DE LA CITA CERO MIAMOOOOR, me parece que podemos aprovechar este día, esta fecha y este calendario para REVIVIR el día de nuestro primer beso, y contar por décimo séptima vez como es que yo me puse los pantalones y dí el primer paso ajá ajá" 
+    },
     22: {
         icono: "❤️",
         titulo: "Feliz Mesiversario, chinchuuuuu",
         tipo: "texto",
-        mensaje: `¡Hoy es 22! Un mes más sumando historias, risas, partidas juntos y aguantando la distancia como unos campeones.<br><br>
-        Gracias por ser mi compañera en todo: desde bancarme hablando de autos o pelis hasta ser la mejor dupla en cualquier juego y en la vida. Ya no falta nada para celebrar juntos como corresponde. Te amo muchísimo. `
+        mensaje: `OTRO 22 LETS GOOOO! Un mes más sumando historias, risas, partidas juntos y aguantando la distancia (que por fín finalizó) como unos campeones.<br><br>
+        Gracias por ser mi compañera en todo, quien me escucha y entiende, me mima y me demuestra que me ama todos los días, brindo por muchos muchísimos más 22 a tu lado cielito. Te amo muchísimo. `
     },    
 23: {
         icono: "🎡",
@@ -200,13 +204,18 @@ const CONTENIDO_DIAS = {
             "revisar opciones en ds para hacer ruleta"
         ]
     },    
-    24: { icono: "🥂", titulo: "Nochebuena", tipo: "texto", mensaje: "Contenido pendiente para Nochebuena..." },
+    24: { icono: "🥂", 
+        titulo: "Nochebuena: pista clasificada", 
+        tipo: "texto", 
+        mensaje: "Hola pipo, hoy es noche buena, me parece una gran idea aprvechar este día para dejarte una pequeña pista de qué puede ser tu regalo de navidad!! Pista: dos cosas fueron fabricadas en secreto, una relacionada con los recuerdos y la otra con una noche estrellada" },
     25: {
         icono: "🎅",
-        titulo: "¡Feliz Navidad, mi amor!",
+        titulo: "FELIZ NAVIDAD MI AMOR",
         tipo: "texto",
-        mensaje: "Acá va la gran sorpresa final del 25 de diciembre. 🎄❤️"
-    }
+        mensaje: "Hola cielito, seguro estamos leyendo este mensaje juntos, sentados abrazados, después de habernos saludado en persona y habernos dicho lo mucho que nos amamos, sos el regalo más grande que me dió la vida, te amo hoy mañana y siempre, el amor de mis vidas, espero te haya gustado tus regalos miamor te mereces todo y más.",
+        link: "https://www.youtube.com/watch?v=GTWqwSNQCcg&list=RDGTWqwSNQCcg&start_radio=1&pp=ygUlY2l0eSBvZiBzdGFycyByeWFuIGdvc2xpbmcgZW1tYSBzdG9uZaAHAQ%3D%3D",
+        textoLink: " 'City of Stars' - LaLaLand 🎧"
+    },
 };
 
 
