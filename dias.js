@@ -216,6 +216,59 @@ const CONTENIDO_DIAS = {
         link: "https://www.youtube.com/watch?v=GTWqwSNQCcg&list=RDGTWqwSNQCcg&start_radio=1&pp=ygUlY2l0eSBvZiBzdGFycyByeWFuIGdvc2xpbmcgZW1tYSBzdG9uZaAHAQ%3D%3D",
         textoLink: " 'City of Stars' - LaLaLand 🎧"
     },
+    26: {
+        icono: "😴",
+        titulo: "sale pijamada??",
+        tipo: "cupon",
+        tituloCupon: "PASE DE FIACA ABSOLUTA",
+        mensaje: "Válido para organizar y por fin pasar una buena noche de descanso juntos. El cuerpo lo pide. Código de vestimenta: sin"
+    },
+    27: {
+        icono: "🃏",
+        titulo: "Memo Test: Resumen de nuestro 2026",
+        tipo: "memotest",
+        intro: "Último Memo Test del año. Encontrá los pares que resumen nuestro 2026 (antes de arrancar el 2027 juntos):",
+        pares: ["🏎️", "⚔️", "🪱", "🍪", "🎲", "❤️"],
+        mensajeFinal: "🏆 Ganaste el derecho oficial a elegir el sabor del próximo helado o postre que compartamos."
+    },
+    28: {
+        icono: "🤡",
+        titulo: "OBEDENCIA ABSOLUTA",
+        tipo: "raspadita",
+        premio: "Hoy te ganaste que Pipo 1 te tenga que obedecer en un pedido cualquiera, soy tu esclavo...pisame...escupime...pateame en el piso porfaaaa"
+    },
+    29: {
+        icono: "🎡",
+        titulo: "Ruleta de Último Plan del Año",
+        tipo: "ruleta",
+        intro: "Se nos está terminando el 2026. Girá la ruleta para definir el plan oficial para despedir el año a lo grande:",
+        opciones: [
+            "Helado al atardecer",
+            "Tarde de juegos",
+            "Peli + pochoclos",
+            "Mates y fotos",
+            "Cena rica afuera",
+            "A emborracharnos",
+            "elección comodín"
+        ]
+    },
+    30: {
+        icono: "⏳",
+        titulo: "Cápsula del Tiempo 2027",
+        tipo: "texto",
+        mensaje: `Antes de que termine el año, hagamos un trato oficial entre Pipo 1 y Pipo 2:<br><br>
+        Hoy cada uno piensa <b>1 objetivo personal</b>, <b>1 viaje o salida que queramos hacer</b>, <b>1 juego/peli pendiente</b> y 1 objetivo en pareja para el 2027.<br><br>
+        Cuando nos veamos, los anotamos en el cuaderno y charlamos`
+    },
+    31: {
+        icono: "🥂",
+        titulo: "PIPO FELIZ AÑO NUEVOOO",
+        tipo: "texto",
+        mensaje: `Llegamos al último día de esta aventura que fue el calendario adviento. <br><br>
+        Gracias por haber jugado, reído y abierto cada día de este Pipo-Calendario durante todo diciembre mi amor, espero te haya gustado y entretenido. Gracias por este 2026: por tu inmensa paciencia, compañía, llamadas hasta tarde y por ser mi persona favorita en el mundo mundial y el multiverso .<br><br>
+        Que este 2027 nos encuentre con menos distancia, más abrazos, más besos, más amor, cariño y risas, metas cumplidas y muchísimas aventuras juntos.<br><br>
+        Feliz Año Nuevo chinchu, te amo hasta el infinito.`
+    }
 };
 
 
