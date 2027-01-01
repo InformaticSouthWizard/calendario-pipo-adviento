@@ -17,9 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let puertasAbiertas = JSON.parse(localStorage.getItem("adviento_abiertas")) || [];
 
     function estaDesbloqueado(numeroDia) {
-        if (modoDebug) return true;
-        if (mesActual === 11 && diaActual >= numeroDia) return true;
-        return false;
+        return true;
     }
 
     for (let i = 1; i <= 31; i++) {
